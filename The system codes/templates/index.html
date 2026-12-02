@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام فرز البلاستيك الذكي</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background-color: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #0284c7;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+        .rec-box {
+            background-color: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            border-right: 4px solid #10b981;
+            text-align: right;
+        }
+        .rec-title {
+            color: #10b981;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .rec-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>لوحة تحكم فرز البلاستيك</h1>
+        <div class="badge" id="plastic-type">في انتظار الجسم...</div>
+        <div class="rec-box">
+            <div class="rec-title">التوصية الصناعية وإعادة التدوير:</div>
+            <div class="rec-text" id="recommendation">ضع قطعة البلاستيك على السير لبدء الفرز.</div>
+        </div>
+    </div>
+
+    <script>
+        setInterval(() => {
+            fetch('/data')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('plastic-type').innerText = data.type;
+                    document.getElementById('recommendation').innerText = data.recommendation;
+                });
+        }, 500);
+    </script>
+</body>
+</html>
